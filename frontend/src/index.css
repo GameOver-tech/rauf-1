@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-dark-900 text-white;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  
+  ::selection {
+    @apply bg-accent/30 text-white;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply backdrop-blur-xl bg-white/5 border border-white/10;
+  }
+  
+  .glass-strong {
+    @apply backdrop-blur-2xl bg-dark-800/80 border border-white/10;
+  }
+  
+  .glow-accent {
+    box-shadow: 0 0 20px rgba(245, 158, 11, 0.15),
+                0 0 40px rgba(245, 158, 11, 0.1),
+                0 0 60px rgba(245, 158, 11, 0.05);
+  }
+  
+  .glow-accent-strong {
+    box-shadow: 0 0 30px rgba(245, 158, 11, 0.3),
+                0 0 60px rgba(245, 158, 11, 0.2),
+                0 0 90px rgba(245, 158, 11, 0.1);
+  }
+  
+  .text-gradient {
+    @apply bg-gradient-to-r from-accent to-accent-light bg-clip-text text-transparent;
+  }
+  
+  .btn-primary {
+    @apply px-6 py-3 bg-accent text-dark-900 font-semibold rounded-lg 
+           hover:bg-accent-light transition-all duration-300 
+           hover:shadow-lg hover:shadow-accent/25 active:scale-95;
+  }
+  
+  .btn-secondary {
+    @apply px-6 py-3 border border-white/20 text-white font-semibold rounded-lg 
+           hover:border-accent hover:text-accent transition-all duration-300
+           hover:bg-accent/5 active:scale-95;
+  }
+  
+  .card-hover {
+    @apply transition-all duration-500 hover:-translate-y-2 
+           hover:shadow-xl hover:shadow-accent/10;
+  }
+  
+  .section-padding {
+    @apply px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-20;
+  }
+  
+  .gradient-border {
+    position: relative;
+  }
+  
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.5), transparent, rgba(245, 158, 11, 0.3));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Custom scrollbar for admin panel */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #f59e0b;
+}
+
